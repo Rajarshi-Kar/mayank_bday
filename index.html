@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Happy Birthday Mayank — Roadmap</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light only" />
+    <style>
+      :root{
+        --cream:#FFFBF3;
+        --ink:#1f2937;          /* neutral-800 */
+        --ink-2:#374151;        /* neutral-700 */
+        --muted:#6b7280;        /* neutral-500/600 */
+        --blue:#A7C7FF;         /* pastel blue */
+        --blue-2:#9BB8FF;       /* deeper blue stroke shadow */
+        --teal:#9ED2C6;         /* pastel teal */
+        --ring:#c7d7ff;         /* light ring */
+        --card:rgba(255,255,255,0.7);
+        --shadow:0 10px 25px rgba(31,41,55,0.12), 0 4px 12px rgba(31,41,55,0.08);
+        --radius:16px;
+        --content-max:1120px;
+        --font: "Poppins","Rubik","Nunito","Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+      }
+
+      /* Base */
+      *{box-sizing:border-box}
+      html,body{height:100%}
+      body{
+        margin:0;
+        font-family:var(--font);
+        color:var(--ink);
+        background:var(--cream);
+        -webkit-font-smoothing:antialiased;
+        text-rendering:optimizeLegibility;
+      }
+      img{max-width:100%; display:block}
+
+      .container{
+        width:100%;
+        max-width:var(--content-max);
+        margin-inline:auto;
+        padding-inline:24px;
+      }
+
+      header{
+        padding:72px 0 24px;
+        text-align:center;
+      }
+      header h1{
+        margin:0;
+        font-weight:800;
+        letter-spacing:-0.02em;
+        font-size:clamp(2.2rem, 4vw + 1rem, 3.5rem);
+        color:#0b1220;
+      }
+      header p{
+        margin:16px auto 0;
+        max-width:56ch;
+        color:var(--ink-2);
+        font-size:clamp(0.95rem, 0.4vw + 0.8rem, 1.125rem);
+      }
+
+      /* Roadmap section */
+      .roadmap-section{
+        position:relative;
+        padding:8px 0 24px;
+      }
+      .svg-wrap{
+        position:absolute;
+        inset:0;
+        pointer-events:none;
+        z-index:0;
+      }
+
+      .roadmap{
+        position:relative;
+        z-index:1;
+        list-style:none;
+        margin:0;
+        padding:24px 0 80px;
+        display:grid;
+        row-gap:72px;
+      }
+
+      /* Milestone layout */
+      .milestone{
+        display:grid;
+        gap:24px;
+      }
+      /* 12-column layout at md+ */
+      @media (min-width: 768px){
+        .milestone{
+          grid-template-columns:repeat(12, 1fr);
+          align-items:center;
+          gap:40px;
+        }
+        .milestone[data-side="left"] .photo{grid-column:1 / span 5}
+        .milestone[data-side="left"] .text {grid-column:7 / span 6}
+        .milestone[data-side="right"] .photo{grid-column:8 / span 5}
+        .milestone[data-side="right"] .text {grid-column:1 / span 6}
+      }
+
+      /* Polaroid */
+      .polaroid{
+        width:min(300px, 85vw);
+        margin-inline:auto;
+        transform-origin:center;
+        transition:transform 300ms ease;
+      }
+      .polaroid-inner{
+        background:#fff;
+        border:1px solid #e5e7eb;
+        padding:12px;
+        border-radius:12px;
+        box-shadow:var(--shadow);
+      }
+      .polaroid .frame{
+        border-radius:10px;
+        overflow:hidden;
+        aspect-ratio: 4 / 5;
+        background:linear-gradient(135deg, #eef3ff, #ecf9f6);
+      }
+      .polaroid figcaption{
+        margin-top:10px;
+        text-align:center;
+        color:var(--muted);
+        font-size:0.9rem;
+        font-weight:600;
+      }
+
+      /* Alternate gentle rotation */
+      .milestone[data-side="left"] .polaroid{ transform:rotate(-2deg) }
+      .milestone[data-side="right"] .polaroid{ transform:rotate(2deg) }
+      .polaroid:hover{ transform:rotate(0deg) scale(1.02) }
+
+      /* Text card */
+      .text-card{
+        max-width:640px;
+        margin-inline:auto;
+        background:var(--card);
+        border-radius:var(--radius);
+        padding:20px;
+        border:1px solid rgba(179,212,255,0.45);
+        backdrop-filter:saturate(120%) blur(6px);
+        box-shadow:0 6px 16px rgba(15,23,42,0.08);
+      }
+      .text-card h3{
+        margin:0 0 8px 0;
+        font-size:clamp(1.05rem, 0.6vw + 0.9rem, 1.35rem);
+        font-weight:700;
+        color:#0f172a;
+        letter-spacing:-0.01em;
+      }
+      .text-card p{
+        margin:0;
+        color:var(--ink-2);
+        line-height:1.7;
+        font-size:clamp(0.95rem, 0.4vw + 0.8rem, 1.05rem);
+      }
+
+      /* Scroll-triggered animations */
+      [data-animate]{ opacity:0; transform:translateX(0); transition:opacity 700ms ease, transform 700ms ease; will-change:transform,opacity}
+      [data-animate="from-left"]{ transform:translateX(-24px) }
+      [data-animate="from-right"]{ transform:translateX(24px) }
+      .in-view{ opacity:1; transform:none }
+
+      @media (prefers-reduced-motion: reduce){
+        [data-animate]{ transition:none !important; opacity:1 !important; transform:none !important }
+        .polaroid{ transition:none !important }
+      }
+
+      /* Footer */
+      footer{
+        padding:40px 0 80px;
+        text-align:center;
+      }
+      .closing{
+        display:inline-block;
+        background:#E8F1FFb3;
+        border:1px solid var(--ring);
+        color:var(--ink);
+        padding:18px 22px;
+        border-radius:18px;
+        max-width:min(720px, 90vw);
+      }
+      .closing p{ margin:6px 0 }
+      .closing .lead{
+        font-size:clamp(1.05rem, 0.6vw + 0.9rem, 1.25rem);
+        font-weight:600;
+      }
+
+      /* Utility: visually-hidden */
+      .sr-only{
+        position:absolute;
+        width:1px;height:1px;
+        padding:0;margin:-1px;overflow:hidden;
+        clip:rect(0,0,0,0);white-space:nowrap;border:0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="container" role="banner">
+        <h1>Happy Birthday Mayank</h1>
+        <p>A simple roadmap of moments — steady, real, and worth remembering.</p>
+      </header>
+
+      <section class="roadmap-section" aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title" class="sr-only">Birthday Roadmap</h2>
+
+         <!--SVG curved path background--> 
+        <div class="svg-wrap">
+          <svg id="path-svg" width="100%" height="100%" preserveAspectRatio="none"></svg>
+        </div>
+
+        <ol class="roadmap container" role="list" aria-roledescription="timeline">
+           <!--Milestone 1 (left)-->
+          <li class="milestone" data-side="left">
+            <div class="photo" data-animate="from-left" aria-hidden="false">
+              <figure class="polaroid">
+                <div class="polaroid-inner">
+                  <div class="frame">
+<img src="images/mayank_baccha.jpg" alt="Mayank as a child" width="600">
+
+
+                  </div>
+                  <figcaption>Day one</figcaption>
+                </div>
+              </figure>
+            </div>
+            <div class="text" data-animate="from-right">
+              <article class="text-card">
+                <h3>Bachpan</h3>
+                <p>Prime. Mayank peaked here.</p>
+              </article>
+            </div>
+          </li>
+
+           <!--Milestone 2 (right)--> 
+          <li class="milestone" data-side="right">
+            <div class="photo" data-animate="from-right" aria-hidden="false">
+              <figure class="polaroid">
+                <div class="polaroid-inner">
+                  <div class="frame">
+<img src="images/Mayank_awkward.jpg" alt="Mayank awkward" width="600">
+
+                  </div>
+                  <figcaption>Keep moving</figcaption>
+                </div>
+              </figure>
+            </div>
+            <div class="text" data-animate="from-left">
+              <article class="text-card">
+                <h3>Pre exam scenes</h3>
+                <p>Frustration, anxiety, wagera wagera</p>
+              </article>
+            </div>
+          </li>
+
+           <!--Milestone 3 (left)--> 
+          <li class="milestone" data-side="left">
+            <div class="photo" data-animate="from-left">
+              <figure class="polaroid">
+                <div class="polaroid-inner">
+                  <div class="frame">
+<img src="images/Mayank_dancing.jpg" alt="Mayank dancing" width="600">
+
+                  </div>
+                  <figcaption>Sharpen the joy</figcaption>
+                </div>
+              </figure>
+            </div>
+            <div class="text" data-animate="from-right">
+              <article class="text-card">
+                <h3>Best Dancer KIIT has ever seen</h3>
+                <p>Strong stories, sharper jokes. The kind of laughter that sticks around.</p>
+              </article>
+            </div>
+          </li>
+
+           <!--Milestone 4 (right)-->
+          <li class="milestone" data-side="right">
+            <div class="photo" data-animate="from-right">
+              <figure class="polaroid">
+                <div class="polaroid-inner">
+                  <div class="frame">
+<img src="images/Mayank_puri.jpg" alt="Mayank at Puri" width="600">
+
+                  </div>
+                  <figcaption>Momentum</figcaption>
+                </div>
+              </figure>
+            </div>
+            <div class="text" data-animate="from-left">
+              <article class="text-card">
+                <h3>First one to agree to impromptu plans</h3>
+                <p>Working hard for the dad lore. Always down to clown for the plot</p>
+              </article>
+            </div>
+          </li>
+
+           <!--Milestone 5 (left)--> 
+          <li class="milestone" data-side="left">
+            <div class="photo" data-animate="from-left">
+              <figure class="polaroid">
+                <div class="polaroid-inner">
+                  <div class="frame">
+<img src="images/Mayank_Riju.jpg" alt="Mayank with Riju" width="600">
+
+                  </div>
+                  <figcaption>Reset</figcaption>
+                </div>
+              </figure>
+            </div>
+            <div class="text" data-animate="from-right">
+              <article class="text-card">
+                <h3>Amazing dances to the quietest songs</h3>
+                <p>Good music. Warm Environments. An energetic reset before the next one.</p>
+              </article>
+            </div>
+          </li>
+
+           <!--Milestone 6 (right)-->
+          <li class="milestone" data-side="right">
+            <div class="photo" data-animate="from-right">
+              <figure class="polaroid">
+                <div class="polaroid-inner">
+                  <div class="frame">
+<img src="images/Ravi_Bishnoi.jpg" alt="Ravi Bishnoi" width="600">
+
+                  </div>
+                  <figcaption>Forward</figcaption>
+                </div>
+              </figure>
+            </div>
+            <div class="text" data-animate="from-left">
+              <article class="text-card">
+                <h3>Current Scenario</h3>
+                <p>PSA, Ye mayank nahi hai, AI generated photo hai</p>
+              </article>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <footer role="contentinfo">
+        <div class="container">
+          <div class="closing" aria-label="Closing message">
+            <p class="lead">Here’s to growth, grit, and good times ahead. Always in your corner.</p>
+            <p>Onwards.</p>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      (function(){
+        const section = document.querySelector('.roadmap-section');
+        const svg = document.getElementById('path-svg');
+
+        // Build curved vertical path through alternating milestone positions
+        function buildPath(){
+          if(!section || !svg) return;
+
+          const list = section.querySelector('.roadmap');
+          const items = Array.from(list.querySelectorAll('.milestone'));
+          const rect = section.getBoundingClientRect();
+          const height = Math.max(section.scrollHeight, rect.height, 800);
+
+          // Prepare SVG
+          svg.setAttribute('viewBox', `0 0 100 ${height}`);
+          svg.setAttribute('height', height);
+          svg.innerHTML = ''; // reset
+
+          // Gradients and shadow filter
+          const defs = document.createElementNS('http://www.w3.org/2000/svg','defs');
+          defs.innerHTML = `
+            <linearGradient id="pathGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${'#9ED2C6'}"/>
+              <stop offset="50%" stop-color="${'#A7C7FF'}"/>
+              <stop offset="100%" stop-color="${'#9ED2C6'}"/>
+            </linearGradient>
+            <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          `;
+          svg.appendChild(defs);
+
+          // Collect target points (x in %, y in px of section)
+          const LEFT_X = 30, RIGHT_X = 70;
+          const pts = items.map((el, i)=>{
+            const b = el.getBoundingClientRect();
+            const y = (b.top + b.height/2) - rect.top + window.scrollY - window.scrollY; // relative to section
+            const x = (i % 2 === 0) ? LEFT_X : RIGHT_X;
+            return {x, y: Math.max(80, Math.min(height - 80, y))};
+          });
+
+          // Build smooth S-curve: start at center top (50, 0)
+          let d = `M 50 0`;
+          let cx = 50, cy = 0;
+
+          pts.forEach(p=>{
+            const midY = cy + (p.y - cy)/2;
+            d += ` C ${cx} ${midY}, ${p.x} ${midY}, ${p.x} ${p.y}`;
+            cx = p.x; cy = p.y;
+          });
+
+          // Ease out to bottom center
+          const endY = height;
+          const midY = cy + (endY - cy)/2;
+          d += ` C ${cx} ${midY}, 50 ${midY}, 50 ${endY}`;
+
+          // Shadow path
+          const shadow = document.createElementNS('http://www.w3.org/2000/svg','path');
+          shadow.setAttribute('d', d);
+          shadow.setAttribute('fill', 'none');
+          shadow.setAttribute('stroke', '#9BB8FF');
+          shadow.setAttribute('stroke-opacity', '0.25');
+          shadow.setAttribute('stroke-width', '10');
+          shadow.setAttribute('filter', 'url(#softGlow)');
+          svg.appendChild(shadow);
+
+          // Main gradient path
+          const main = document.createElementNS('http://www.w3.org/2000/svg','path');
+          main.setAttribute('d', d);
+          main.setAttribute('fill', 'none');
+          main.setAttribute('stroke', 'url(#pathGradient)');
+          main.setAttribute('stroke-width', '6');
+          svg.appendChild(main);
+
+          // Dots for each milestone
+          pts.forEach((p, i)=>{
+            const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+            dot.setAttribute('cx', p.x);
+            dot.setAttribute('cy', p.y);
+            dot.setAttribute('r', '2.8');
+            dot.setAttribute('fill', (i % 2 === 0) ? '#9ED2C6' : '#A7C7FF');
+            dot.setAttribute('stroke', '#FFFBF3');
+            dot.setAttribute('stroke-width', '1.2');
+            svg.appendChild(dot);
+          });
+        }
+
+        // IntersectionObserver for reveal animations
+        function setupReveal(){
+          const targets = document.querySelectorAll('[data-animate]');
+          const io = new IntersectionObserver((entries)=>{
+            for(const e of entries){
+              if(e.isIntersecting){
+                e.target.classList.add('in-view');
+                io.unobserve(e.target);
+              }
+            }
+          }, { threshold: 0.2 });
+          targets.forEach(t=>io.observe(t));
+        }
+
+        // Observe layout changes
+        const ro = new ResizeObserver(()=>buildPath());
+        ro.observe(document.body);
+
+        window.addEventListener('load', ()=>{
+          buildPath();
+          setupReveal();
+          // Recompute on images load (placeholders are SVG but keep for real images)
+          const imgs = document.images || [];
+          let remaining = imgs.length;
+          if(remaining === 0) buildPath();
+          Array.from(imgs).forEach(img=>{
+            if(img.complete){ if(--remaining===0) buildPath(); }
+            else img.addEventListener('load', ()=>{ if(--remaining===0) buildPath(); }, {once:true});
+          });
+        });
+        window.addEventListener('resize', buildPath, { passive:true });
+        window.addEventListener('scroll', ()=>{ /* keep path stable; not needed each scroll */ }, { passive:true });
+      })();
+    </script>
+  </body>
+</html>
